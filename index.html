@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" async></script>
+    <title>Tip Calculator App</title>
+  </head>
+  <body>
+    <main>
+      <h1 class="splitter">SPLITTER</h1>
+        <section class="mainBox">
+          <section class="inputBox">
+            <form action="#" method="POST" id="inputForm">
+              <label class="bill" for="billAmount">Bill</label>
+              <input type="number" min="0.00001" step="any" class="billAmount" id="billAmount" name="billAmount" required>
+              <label class="selectTipPercentage" for="selectTip">Select Tip %</label>
+              <div class="tipButtons">
+                <!--<select class="selectTip" id="selectTip" name="selectTip" onchange="toggleCustomInput(this)" required>-->
+                  <button class="tip" value="5" onclick="toggleCustomInput(this)">5%</button>
+                  <button class="tip" value="10" onclick="toggleCustomInput(this)">10%</button>
+                  <button class="tip" value="15" onclick="toggleCustomInput(this)">15%</button>
+                  <button class="tip" value="25" onclick="toggleCustomInput(this)">25%</button>
+                  <button class="tip" value="50" onclick="toggleCustomInput(this)">50%</button>
+                  <button class="custom" id="custom" value="customInput" onclick="toggleCustomInput(this)">Custom</button>
+                  <input type="number" min="0.00001" step="any" id="customBrowserInput" style="display:none;"/>
+              </div>
+              <label class="numberOfPeople" for="people">Number of People <span id="notZero">Can't be zero</span></label>
+              <input type="number" min="1" step="1" class="people" id="people" name="people">
+              <!-- <input type="submit" id="submitButton" value="Submit">-->
+            </form>
+          </section>
+          <section class="outputBox">
+            <div class="amountBox">
+              <div class="amount">
+                <div class="tipPerPerson">
+                  <p class="tipLabel">Tip Amount</p>
+                  <p class="perPerson">/ person</p>  
+                </div>
+                <h2 class="exactTip" id="exactTip">$0.00</h2>
+                <div class="totalPerPerson">
+                  <p class="totalLabel">Total</p>
+                  <p class="perPerson">/ person</p>
+                </div>
+                <h2 class="exactTotal" id="exactTotal">$0.00</h2>
+              </div>
+              <button class="reset" id="reset" onclick="resetFunction()">RESET</button>
+            </div>
+          </section>
+        </section>
+    </main>    
+  </body>
+</html>

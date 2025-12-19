@@ -1,0 +1,1057 @@
+:root{
+    --Green400: hsl(172, 67%, 45%);
+    --Green900: hsl(183, 100%, 15%);
+    --Grey500: hsl(186, 14%, 43%);
+    --Grey400: hsl(184, 14%, 56%);
+    --Grey200: hsl(185, 41%, 84%);
+    --Grey50: hsl(189, 47%, 97%);
+    --White: hsl(0, 100%, 100%);
+}
+
+@font-face {
+    font-family: 'Space Mono';
+    src: url(fonts/SpaceMono-Regular.ttf);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: var(--Grey200);
+    font-family: 'Space Mono';
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    height: 100vh;
+}
+
+ main{
+    width: 90rem;
+    height: 64rem;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    grid-template-rows: 9.96375rem 3.32125rem 30.0625rem;
+    height: 100vh;
+ }
+
+.splitter{
+    width: 5.41625rem;
+    height: 3.32125rem;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: break-word;
+    font-size: 1.5rem;
+    letter-spacing: 0.4rem;
+    line-height: 1.6660rem;
+    grid-row: 1;
+    align-self: last baseline;
+    color:var(--Green900);
+}
+
+.mainBox{
+    width: 57.5rem;
+    height: 30.0625rem;
+    justify-items: center;
+    align-self: first baseline;
+    background-color: var(--White);
+    border-radius: 2rem;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:3rem;
+}
+
+.inputBox{
+    padding: 3.1rem 2.5rem;
+    width: 23.6875rem;
+    height: 24rem;
+}
+
+#inputForm{
+    width: 23.6875rem;
+    height: 24rem;
+}
+
+.bill{
+    width: 23.6875rem;
+    height: 1.5rem;
+    display: block;
+    align-self: center;
+    font-weight: 700;
+    color:var(--Green900);
+}
+
+.billAmount{
+    width: 23.0625rem;
+    height: 3rem;
+    background-image: url(images/icon-dollar.svg);
+    background-repeat: no-repeat;
+    background-position: 0.625rem center; /* Position the image */
+    background-color: var(--Grey50);
+    border: none;
+    border-radius: 0.3rem;
+    margin-top: 0.5rem;
+    text-align: right;
+    padding-right: 0.625rem;
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.billAmount:hover{
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400);
+    cursor: pointer;
+}
+
+.billAmount::-webkit-outer-spin-button,
+.billAmount::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+.billAmount:focus {
+    /*outline: none; /* Removes the default blue/black browser outline */
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400); /* Desired border color when focused (e.g., blue) */
+    /*box-shadow: 0 0 5px var(--Green400); /* Optional: adds a glow effect */
+    caret-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.selectTipPercentage{
+    margin-top: 2.5rem;
+    width: 23.6875rem;
+    display: block;
+    align-self: center;
+    font-weight: 700;
+    color:var(--Green900);
+}
+
+.tipButtons{
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 7.1875rem);
+    grid-template-rows: repeat(2, 3rem);
+    gap: 1rem;
+}
+
+.tip{
+    border-radius: 0.25rem;
+    background-color: var(--Green900);
+    color: var(--White);
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: none;
+}
+
+.tip:hover{
+    border-radius: 0.25rem;
+    background-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.custom{
+    background-color: var(--Grey50);
+    border: none;
+    color: var(--Grey500);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+#customBrowserInput{
+    width: 6.625rem;
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400);
+    text-align: right;
+    padding-right: 0.625rem;
+    border: none;
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+
+#customBrowserInput::-webkit-outer-spin-button,
+#customBrowserInput::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+#customBrowserInput:focus {
+    /*outline: none; /* Removes the default blue/black browser outline */
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400); /* Desired border color when focused (e.g., blue) */
+    /*box-shadow: 0 0 5px var(--Green400); /* Optional: adds a glow effect */
+    caret-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+
+.numberOfPeople{
+    width: 23.6875rem;
+    height: 1.5rem;
+    display: block;
+    align-self: center;
+    font-weight: 700;
+    color:var(--Green900);
+    margin-top: 2rem;
+}
+
+.people{
+    width: 23.0625rem;
+    height: 3rem;
+    background-image: url(images/icon-person.svg);
+    background-repeat: no-repeat;
+    background-position: 0.625rem center; /* Position the image */
+    background-color: var(--Grey50);
+    border: none;
+    border-radius: 0.3rem;
+    margin-top: 0.5rem;
+    text-align: right;
+    padding-right: 0.625rem;
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.people:hover{
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400);
+    cursor: pointer;
+}
+
+.people::-webkit-outer-spin-button,
+.people::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+.people:focus {
+    /*outline: none; /* Removes the default blue/black browser outline */
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400); /* Desired border color when focused (e.g., blue) */
+    /*box-shadow: 0 0 5px var(--Green400); /* Optional: adds a glow effect */
+    caret-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+
+.outputBox{
+    width: 25.8125rem;
+    height: 26.0625rem;
+    translate: -2rem 2rem;
+    background-color: var(--Green900);
+    border-radius: 1rem;
+}
+
+.amountBox{
+    width: 25.8125rem;
+    height: 21.375rem;
+    margin-top: 2rem;
+    font-size: 1rem;
+    display: grid;
+    grid-template-rows: 10.6875rem 10.6875rem;
+}
+
+.amount{
+    width: 20.8125rem;
+    height: 8.875rem;
+    margin-left: 2.5rem;
+    margin-right: 2.5rem;
+    display: grid;
+    grid-template-rows: 4.4375rem 4.4375rem;
+    grid-template-columns: 11.875rem 8.9375rem;
+}
+
+.tipPerPerson{
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.totalPerPerson{
+    grid-row: 2;
+    grid-column: 1;
+}
+
+.exactTip{
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 2rem;
+    color: var(--Green400);
+    translate: 0 -0.5rem;
+}
+
+.exactTotal{
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 2rem;
+    color: var(--Green400);
+    translate: 0 -0.5rem;
+}
+
+.tipLabel, .totalLabel{
+    color: var(--White);
+    font-size: 1rem;
+    align-self: center;
+}
+
+.perPerson{
+    color: var(--Grey400);
+    font-size: 0.75rem;
+    align-self: center;
+}
+
+#notZero{
+    display: none;
+    font-size: 1rem;
+    translate: 15rem -1.5rem;
+    color: red;
+}
+
+.tip:hover{
+    background-color: hsl(172, 73%, 71%);
+}
+
+.tip:focus{
+    background-color: var(--Green400);
+    color: var(--Green900);
+}
+
+/* Persistent state after data entry and focus loss */
+.hasValue {
+  background-color: var(--Green400);
+  color: var(--Green900);
+}
+
+
+.reset{
+    width: 20.8125rem;
+    height: 3rem;
+    align-self: last baseline;
+    margin-left: 2.5rem;
+    font-weight: 700;
+    color:var(--Green900);
+    background-color: var(--Green400);
+}
+
+.reset:hover{
+    background-color: hsl(172, 73%, 71%);
+    font-weight: 700;
+    color:var(--Green900)
+}
+
+
+@media only screen and (max-width: 48rem) {
+
+body{
+    background-color: var(--Grey200);
+    font-family: 'Space Mono';
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+main{
+    width: 48rem;
+    height: 64rem;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    grid-template-rows: 9.96375rem 3.32125rem 30.0625rem;
+    height: 100vh;
+ }
+
+.splitter{
+    width: 5.41625rem;
+    height: 3.32125rem;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: break-word;
+    font-size: 1.5rem;
+    letter-spacing: 0.4rem;
+    line-height: 1.6660rem;
+    grid-row: 1;
+    align-self: center;
+    color:var(--Green900);
+}
+
+.mainBox{
+    width: 38rem;
+    height: 50rem;
+    justify-items: center;
+    align-self: first baseline;
+    background-color: var(--White);
+    border-radius: 2rem;
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: 25.25rem 18.75rem;
+}
+
+.inputBox{
+    padding: 3rem 4.71875rem;
+    width: 28.5625rem;
+    height: 25rem;
+}
+
+#inputForm{
+    width: 28.5625rem;
+    height: 22rem;
+}
+
+.bill{
+    width: 28.5625rem;
+    height: 1.5rem;
+    display: block;
+    align-self: center;
+    font-weight: 700;
+    color:var(--Green900);
+}
+
+.billAmount{
+    width: 28.5625rem;
+    height: 3rem;
+    background-image: url(images/icon-dollar.svg);
+    background-repeat: no-repeat;
+    background-position: 0.625rem center; /* Position the image */
+    background-color: var(--Grey50);
+    border: none;
+    border-radius: 0.3rem;
+    margin-top: 0.5rem;
+    text-align: right;
+    padding-right: 0.625rem;
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.billAmount:hover{
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400);
+    cursor: pointer;
+}
+
+.billAmount::-webkit-outer-spin-button,
+.billAmount::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+.billAmount:focus {
+    /*outline: none; /* Removes the default blue/black browser outline */
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400); /* Desired border color when focused (e.g., blue) */
+    /*box-shadow: 0 0 5px var(--Green400); /* Optional: adds a glow effect */
+    caret-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.selectTipPercentage{
+    margin-top: 2.5rem;
+    width: 28.5625rem;
+    display: block;
+    align-self: center;
+    font-weight: 700;
+    color:var(--Green900);
+}
+
+.tipButtons{
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 8.854375rem);
+    grid-template-rows: repeat(2, 3rem);
+    gap: 1rem;
+}
+
+.tip{
+    border-radius: 0.25rem;
+    background-color: var(--Green900);
+    color: var(--White);
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: none;
+}
+
+.tip:hover{
+    border-radius: 0.25rem;
+    background-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.custom{
+    background-color: var(--Grey50);
+    border: none;
+    color: var(--Grey500);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+#customBrowserInput{
+    width: 8rem;
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400);
+    text-align: right;
+    padding-right: 0.625rem;
+    border: none;
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+
+#customBrowserInput::-webkit-outer-spin-button,
+#customBrowserInput::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+#customBrowserInput:focus {
+    /*outline: none; /* Removes the default blue/black browser outline */
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400); /* Desired border color when focused (e.g., blue) */
+    /*box-shadow: 0 0 5px var(--Green400); /* Optional: adds a glow effect */
+    caret-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+
+.numberOfPeople{
+    width: 28.5625rem;
+    height: 1.5rem;
+    display: block;
+    align-self: center;
+    font-weight: 700;
+    color:var(--Green900);
+    margin-top: 2rem;
+}
+
+.people{
+    width: 28.5625rem;
+    height: 3rem;
+    background-image: url(images/icon-person.svg);
+    background-repeat: no-repeat;
+    background-position: 0.625rem center; /* Position the image */
+    background-color: var(--Grey50);
+    border: none;
+    border-radius: 0.3rem;
+    margin-top: 0.5rem;
+    text-align: right;
+    padding-right: 0.625rem;
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.people:hover{
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400);
+    cursor: pointer;
+}
+
+.people::-webkit-outer-spin-button,
+.people::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+.people:focus {
+    /*outline: none; /* Removes the default blue/black browser outline */
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400); /* Desired border color when focused (e.g., blue) */
+    /*box-shadow: 0 0 5px var(--Green400); /* Optional: adds a glow effect */
+    caret-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+
+.outputBox{
+    width: 28.5625rem;
+    height: 18.755rem;
+    grid-row: 2;
+    translate: -2rem 2rem;
+    background-color: var(--Green900);
+    border-radius: 1rem;
+    translate: 0rem 0;
+}
+
+.amountBox{
+    width: 28.5625rem;
+    height: 18.75rem;
+    margin-top: 2rem;
+    font-size: 1rem;
+    display: grid;
+    grid-template-rows: 9.375rem 9.375rem;
+}
+
+.amount{
+    width: 28.5625rem;
+    height: 8.875rem;
+    margin-left: 2.5rem;
+    margin-right: 2.5rem;
+    display: grid;
+    grid-template-rows: 4.4375rem 4.4375rem;
+    grid-template-columns: 14.875rem 10.9375rem;
+}
+
+.tipPerPerson{
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.totalPerPerson{
+    grid-row: 2;
+    grid-column: 1;
+}
+
+.exactTip{
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 2rem;
+    color: var(--Green400);
+    translate: 0 -0.5rem;
+}
+
+.exactTotal{
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 2rem;
+    color: var(--Green400);
+    translate: 0 -0.5rem;
+}
+
+.tipLabel, .totalLabel{
+    color: var(--White);
+    font-size: 1rem;
+    align-self: center;
+}
+
+.perPerson{
+    color: var(--Grey400);
+    font-size: 0.75rem;
+    align-self: center;
+}
+
+#notZero{
+    display: none;
+    font-size: 1rem;
+    translate: 15rem -1.5rem;
+    color: red;
+}
+
+.tip:hover{
+    background-color: hsl(172, 73%, 71%);
+}
+
+.tip:focus{
+    background-color: var(--Green400);
+    color: var(--Green900);
+}
+
+/* Persistent state after data entry and focus loss */
+.hasValue {
+  background-color: var(--Green400);
+  color: var(--Green900);
+}
+
+
+.reset{
+    width: 24rem;;
+    height: 3rem;
+    align-self: first baseline;
+    margin-left: 2.5rem;
+    font-weight: 700;
+    color:var(--Green900);
+    background-color: var(--Green400);
+}
+
+.reset:hover{
+    background-color: hsl(172, 73%, 71%);
+    font-weight: 700;
+    color:var(--Green900)
+}
+
+
+
+}
+
+
+@media only screen and (max-width:  26.5625rem) {
+
+    body{
+    background-color: var(--Grey200);
+    font-family: 'Space Mono';
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+main{
+    width: 23.4375rem;
+    height: 58.3125rem;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    grid-template-rows: 9.96375rem 3.32125rem 30.0625rem;
+    height: 100vh;
+ }
+
+.splitter{
+    width: 5.41625rem;
+    height: 3.32125rem;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: break-word;
+    font-size: 1.5rem;
+    letter-spacing: 0.4rem;
+    line-height: 1.6660rem;
+    grid-row: 1;
+    align-self: center;
+    color:var(--Green900);
+}
+
+.mainBox{
+    width: 23.4375rem;
+    height: 49.3125rem;
+    justify-items: center;
+    align-self: first baseline;
+    background-color: var(--White);
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: 25.25rem 18.75rem;
+}
+
+.inputBox{
+    padding: 3rem 1rem;
+    width: 19.4375rem;
+    height: 25rem;
+    translate: 1rem 0;;
+}
+
+#inputForm{
+    width: 19.4375rem;
+    height: 22rem;
+}
+
+.bill{
+    width: 19.4375rem;
+    height: 1.5rem;
+    display: block;
+    align-self: center;
+    font-weight: 700;
+    color:var(--Green900);
+}
+
+.billAmount{
+    width: 19.4375rem;
+    height: 3rem;
+    background-image: url(images/icon-dollar.svg);
+    background-repeat: no-repeat;
+    background-position: 0.625rem center; /* Position the image */
+    background-color: var(--Grey50);
+    border: none;
+    border-radius: 0.3rem;
+    margin-top: 0.5rem;
+    text-align: right;
+    padding-right: 0.625rem;
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.billAmount:hover{
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400);
+    cursor: pointer;
+}
+
+.billAmount::-webkit-outer-spin-button,
+.billAmount::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+.billAmount:focus {
+    /*outline: none; /* Removes the default blue/black browser outline */
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400); /* Desired border color when focused (e.g., blue) */
+    /*box-shadow: 0 0 5px var(--Green400); /* Optional: adds a glow effect */
+    caret-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.selectTipPercentage{
+    width: 19.4375rem;
+    display: block;
+    align-self: center;
+    font-weight: 700;
+    color:var(--Green900);
+}
+
+.tipButtons{
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, 9.1875rem);
+    grid-template-rows: repeat(3, 3rem);
+    gap: 1rem;
+}
+
+.tip{
+    border-radius: 0.25rem;
+    background-color: var(--Green900);
+    color: var(--White);
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: none;
+}
+
+.tip:hover{
+    border-radius: 0.25rem;
+    background-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.custom{
+    background-color: var(--Grey50);
+    border: none;
+    color: var(--Grey500);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+#customBrowserInput{
+    width: 8rem;
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400);
+    text-align: right;
+    padding-right: 0.625rem;
+    border: none;
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+
+#customBrowserInput::-webkit-outer-spin-button,
+#customBrowserInput::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+#customBrowserInput:focus {
+    /*outline: none; /* Removes the default blue/black browser outline */
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400); /* Desired border color when focused (e.g., blue) */
+    /*box-shadow: 0 0 5px var(--Green400); /* Optional: adds a glow effect */
+    caret-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+
+.numberOfPeople{
+    width: 19.4375rem;
+    height: 1.5rem;
+    display: block;
+    align-self: center;
+    font-weight: 700;
+    color:var(--Green900);
+    margin-top: 2rem;
+}
+
+.people{
+    width: 19.4375rem;
+    height: 3rem;
+    background-image: url(images/icon-person.svg);
+    background-repeat: no-repeat;
+    background-position: 0.625rem center; /* Position the image */
+    background-color: var(--Grey50);
+    border: none;
+    border-radius: 0.3rem;
+    margin-top: 0.5rem;
+    text-align: right;
+    padding-right: 0.625rem;
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.people:hover{
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400);
+    cursor: pointer;
+}
+
+.people::-webkit-outer-spin-button,
+.people::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+.people:focus {
+    /*outline: none; /* Removes the default blue/black browser outline */
+    outline: 0.125rem solid var(--Green400);
+    border-color: var(--Green400); /* Desired border color when focused (e.g., blue) */
+    /*box-shadow: 0 0 5px var(--Green400); /* Optional: adds a glow effect */
+    caret-color: var(--Green400);
+    color: var(--Green900);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+
+.outputBox{
+    width: 19.4375rem;
+    height: 16.0625rem;
+    grid-row: 2;
+    translate: -2rem 2rem;
+    background-color: var(--Green900);
+    border-radius: 1rem;
+    translate: 1rem 3.5rem;
+}
+
+.amountBox{
+    width: 19.4375rem;
+    height: 16.0625rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+    display: grid;
+    grid-template-rows: 9.375rem 9.375rem;
+}
+
+.amount{
+    width:  19.4375rem;
+    height: 8.875rem;
+    margin-left: 1.5rem;
+    margin-right: 2.5rem;
+    display: grid;
+    grid-template-rows: 4.4375rem 4.4375rem;
+    grid-template-columns: 4.875rem 3.9375rem;
+}
+
+.tipPerPerson{
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.totalPerPerson{
+    grid-row: 2;
+    grid-column: 1;
+}
+
+.exactTip{
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 2rem;
+    color: var(--Green400);
+    translate: 0 -0.5rem;
+}
+
+.exactTotal{
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 2rem;
+    color: var(--Green400);
+    translate: 0 -0.5rem;
+}
+
+.tipLabel, .totalLabel{
+    color: var(--White);
+    font-size: 1rem;
+    align-self: center;
+}
+
+.perPerson{
+    color: var(--Grey400);
+    font-size: 0.75rem;
+    align-self: center;
+}
+
+#notZero{
+    display: none;
+    font-size: 1rem;
+    translate: 12rem -1.5rem;
+    color: red;
+}
+
+.tip:hover{
+    background-color: hsl(172, 73%, 71%);
+}
+
+.tip:focus{
+    background-color: var(--Green400);
+    color: var(--Green900);
+}
+
+/* Persistent state after data entry and focus loss */
+.hasValue {
+  background-color: var(--Green400);
+  color: var(--Green900);
+}
+
+
+.reset{
+    width: 17.56rem;
+    height: 3rem;
+    align-self: first baseline;
+    margin-left: 1rem;
+    font-weight: 700;
+    color:var(--Green900);
+    background-color: var(--Green400);
+}
+
+.reset:hover{
+    background-color: hsl(172, 73%, 71%);
+    font-weight: 700;
+    color:var(--Green900)
+}
+
+
+
+}
