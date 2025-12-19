@@ -11,15 +11,15 @@ function toggleCustomInput(selectElement) {
             customInput.focus(); // Set focus to the new input field
             isCustom = true;
             document.querySelector('.hasValue')?.classList.remove('hasValue');
-            console.log("this is working     ");
+            //console.log("this is working     ");
             //customTip= customInput.value;
-            console.log("also working     " + customTip);
+            //console.log("also working     " + customTip);
             //selectElement.disabled = true; // Optionally, disable the select box
            // selectElement.style.display = "none"; // Optionally, hide the select box
         } else {
             // Otherwise, hide and disable the input field
             customTip = selectElement.value;
-            console.log("pressed a button     " + customTip);
+           // console.log("pressed a button     " + customTip);
             isCustom = false;
             document.getElementById("customBrowserInput").style.display ="none";
             document.getElementById("custom").style.display = "block";
@@ -78,10 +78,10 @@ function submitFormAutomatically() {
         }else{
             tip = Number(customTip);
         }
-        console.log("tip is " + tip);
+        //console.log("tip is " + tip);
         var tipAmount = ((amount * tip) / 100);
         var tipPerPerson = (tipAmount / people).toFixed(2);
-        console.log(amount + tipAmount );
+       // console.log(amount + tipAmount );
         var totalPerPerson = ((Number(amount) + Number(tipAmount)) / people).toFixed(2);
 
         
